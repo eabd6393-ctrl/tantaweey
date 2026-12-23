@@ -1,0 +1,9 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /upload.php
+Disallow: /dashboard.php
+Disallow: /exam.php
+Disallow: /exam-result.php
+Disallow: /file.php
+Disallow: /auth/
+Sitemap: https://example.com/sitemap.xml

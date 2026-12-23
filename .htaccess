@@ -1,0 +1,15 @@
+Options -Indexes
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^sitemap\.xml$ sitemap.php [L]
+  RewriteRule ^robots\.txt$ robots.php [L]
+  RewriteRule ^(?:config|includes|database|bin|tests|vendor|storage)/ - [F,L,NC]
+  RewriteRule ^(?:\.env(?:\..*)?|composer\.(?:json|lock)|README\.md|architecture\.md|requirements\.md|manus-routes\.json)$ - [F,L,NC]
+</IfModule>
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
